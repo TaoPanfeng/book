@@ -1,0 +1,44 @@
+name: Deploy reading library
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/configure-pages@v5
+      - name: Prepare static content and git history
+        run: |
+          mkdir -p _site
+          cp -r index.html books.json assets books .nojekyll _site/
+          python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          raw = subprocess.check_output(['git','log','--format=%H%x09%aI%x09%s'],text=True)
+          logs=[]
+          for line in raw.splitlines():
+              sha, stamp, message=line.split('\t',2)
+              logs.append(dict(sha=sha,date=datetime.fromisoformat(stamp).astimezone(ZoneInfo('Asia/Shanghai')).strftime('%Y-%m-%d %H:%M'),message=message))
+          with open('_site/commits.json','w') as f:
+              json.dump(logs,f,ensure_ascii=False)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
