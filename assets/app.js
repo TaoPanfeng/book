@@ -94,6 +94,53 @@ function initChapterNavigation(){
   if(location.hash){const heading=headings.find(h=>'#'+h.id===location.hash);if(heading)heading.scrollIntoView({block:'start',behavior:'instant'})}
   syncChapter();
 }
+function initBrandRefresh(){
+  const brand=$('header .brand'), icon=brand?.querySelector('.brand-icon');
+  if(!brand||!icon)return;
+  const circle=node('span');circle.className='brand-ring';circle.setAttribute('aria-hidden','true');
+  icon.before(circle);circle.append(icon);
+  brand.title='点击返回书架，长按 1 秒强制更新当前页面';
+  let pointer=null, frame=0, suppressClick=false, refreshing=false;
+  const duration=1000;
+  function reset(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;pointer=null;
+    brand.classList.remove('brand-holding');
+    brand.style.removeProperty('--hold-angle');
+  }
+  async function refresh(){
+    refreshing=true;
+    brand.setAttribute('aria-busy','true');
+    const page=new URL(location.href);page.searchParams.set('_refresh',Date.now().toString());
+    const assets=[...document.querySelectorAll('link[rel="stylesheet"],link[rel="icon"],script[src],img[src]')].map(el=>el.href||el.src);
+    assets.push(new URL($('#markdown')?'README.md':root+'books.json',location.href).href);
+    if($('#history'))assets.push(new URL(root+'commits.json',location.href).href);
+    const urls=[...new Set(assets)].filter(url=>new URL(url).origin===location.origin);
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),2500);
+    try{await Promise.allSettled(urls.map(url=>fetch(url,{cache:'reload',signal:controller.signal}).then(response=>response.arrayBuffer())))}finally{clearTimeout(timeout);location.replace(page.href)}
+  }
+  brand.addEventListener('pointerdown',event=>{
+    if(event.button!==0||refreshing||!event.isPrimary)return;
+    suppressClick=false;reset();pointer=event.pointerId;
+    brand.classList.add('brand-holding');
+    const start=performance.now();
+    function step(now){
+      if(pointer===null)return;
+      const fraction=Math.min(1,(now-start)/duration);
+      brand.style.setProperty('--hold-angle',(fraction*360)+'deg');
+      if(fraction<1){frame=requestAnimationFrame(step);return}
+      suppressClick=true;pointer=null;frame=0;refresh();
+    }
+    frame=requestAnimationFrame(step);
+  });
+  for(const type of ['pointerup','pointercancel','pointerleave']){
+    brand.addEventListener(type,event=>{if(pointer===event.pointerId)reset()});
+  }
+  window.addEventListener('blur',reset);
+  brand.addEventListener('contextmenu',event=>{if(pointer!==null||refreshing)event.preventDefault()});
+  brand.addEventListener('click',event=>{if(suppressClick||refreshing){event.preventDefault();event.stopImmediatePropagation();suppressClick=false}});
+}
 function initTheme(){
   const key='reading-library-theme';
   let mode='dark';
@@ -107,4 +154,5 @@ function initTheme(){
   actions.append(toggle);header.append(actions);render();
 }
 initTheme();
+initBrandRefresh();
 async function init(){if($('#booklist')){const books=await get(root+'books.json');books.sort((a,b)=>(b.discussedAt||b.updated).localeCompare(a.discussedAt||a.updated)||a.title.localeCompare(b.title,'zh'));function render(){const q=$('#search').value.trim().toLowerCase();const results=books.filter(b=>(b.title+b.author).toLowerCase().includes(q));$('#count').textContent='共 '+results.length+' 本';$('#booklist').replaceChildren();for(const b of results){const a=node('a');a.className='book';a.href=root+b.path;a.append(node('strong',(b.discussedAt||b.updated).slice(0,10)+' 《'+b.title+'》'),node('span',b.author+' · '+b.category),node('span',b.summary));$('#booklist').append(a)}}$('#search').addEventListener('input',render);render();$('#logs').onclick=async()=>{const s=$('#history');s.hidden=!s.hidden;if(s.hidden)return;const c=$('#commits');c.textContent='加载中…';try{const commits=await get(root+'commits.json');c.replaceChildren();for(const x of commits){const d=node('div');d.className='log';d.append(node('strong',x.message),node('div',x.date));if(x.sha){const a=node('a',x.sha.slice(0,7));a.href='https://github.com/TaoPanfeng/book/commit/'+x.sha;d.append(a)}c.append(d)}}catch(e){c.textContent='当前站点尚未生成完整日志，可查看 GitHub 提交记录。'}s.scrollIntoView({behavior:'smooth'})}}else if($('#markdown')){markdown(await get('README.md','text'),$('#markdown'));if(matchMedia('(max-width: 700px)').matches)$('aside details').open=false;initChapterNavigation()}}init().catch(e=>{const el=$('#markdown')||$('#booklist');el.textContent='加载失败，请刷新页面。'+e.message});

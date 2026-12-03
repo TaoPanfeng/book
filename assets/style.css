@@ -31,3 +31,12 @@
 @media(min-width:701px){#toc{max-height:calc(100vh - var(--toc-offset,158px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
 
 #markdown{padding-bottom:var(--end-padding,80px)}
+
+/* The brand is a normal link; holding it draws a clockwise refresh ring. */
+.brand{position:relative;border:1px solid transparent;border-radius:8px;padding:5px 9px;margin:-6px -10px;touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+.brand:hover,.brand:focus-visible{border-color:var(--green);background:var(--chapter-selected)}
+.brand-ring{position:relative;display:inline-grid;place-items:center;width:29px;height:29px;flex:none}
+.brand-ring::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--chapter-marker) 360deg,transparent 0);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));opacity:0;pointer-events:none}
+.brand:hover .brand-ring::before,.brand:focus-visible .brand-ring::before{opacity:1}
+.brand.brand-holding{border-color:transparent;background:transparent}
+.brand.brand-holding .brand-ring::before{opacity:1;background:conic-gradient(var(--chapter-marker) var(--hold-angle,0deg),transparent 0)}
