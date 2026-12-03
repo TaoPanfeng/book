@@ -21,3 +21,11 @@
 #markdown h2[id],#markdown h3[id]{scroll-margin-top:var(--chapter-offset,120px);border-radius:5px}
 #markdown{padding-bottom:max(80px,calc(100vh - var(--chapter-offset,120px) - 120px))}
 #markdown .chapter-highlight{outline:1px solid var(--green);outline-offset:4px}
+
+/* Keep the current reading chapter visible in both panes. */
+:root{--chapter-selected:#e2ede5;--chapter-marker:#365c4d}
+:root:not([data-theme="light"]){--chapter-selected:#303c38;--chapter-marker:#9ac7aa}
+#toc a[aria-current="location"]{background:var(--chapter-selected);border-left:3px solid var(--chapter-marker);padding-left:9px;font-weight:650}
+.chapter-section{position:relative;display:flow-root}
+.chapter-section.chapter-current::before{content:"";position:absolute;inset:0 auto 0 -13px;width:3px;border-radius:3px;background:var(--chapter-marker);pointer-events:none}
+@media(min-width:701px){#toc{max-height:calc(100vh - var(--toc-offset,158px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
