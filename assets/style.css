@@ -29,3 +29,5 @@
 .chapter-section{position:relative;display:flow-root}
 .chapter-section.chapter-current::before{content:"";position:absolute;inset:0 auto 0 -13px;width:3px;border-radius:3px;background:var(--chapter-marker);pointer-events:none}
 @media(min-width:701px){#toc{max-height:calc(100vh - var(--toc-offset,158px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+
+#markdown{padding-bottom:var(--end-padding,80px)}
