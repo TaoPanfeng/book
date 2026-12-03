@@ -84,16 +84,17 @@ function initChapterNavigation(){
     if(location.hash!==link.hash)history.pushState(null,'',link.hash);
     if(animation)animation.cancel();
     if(highlighted)highlighted.classList.remove('chapter-highlight');
-    highlighted=heading;
-    heading.classList.add('chapter-highlight');
+    const section=sections[headings.indexOf(heading)];
+    highlighted=section;
+    section.classList.add('chapter-highlight');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    animation=heading.animate(reduced?[{backgroundColor:'var(--chapter-flash)'},{backgroundColor:'var(--chapter-flash)'}]:[
-      {backgroundColor:'transparent',offset:0},
-      {backgroundColor:'var(--chapter-flash)',offset:.35},
-      {backgroundColor:'var(--chapter-flash)',offset:.65},
-      {backgroundColor:'transparent',offset:1}
+    animation=section.animate(reduced?[{outlineColor:'var(--chapter-marker)',outlineOffset:'10px'},{outlineColor:'var(--chapter-marker)',outlineOffset:'10px'}]:[
+      {outlineColor:'transparent',outlineOffset:'10px',offset:0},
+      {outlineColor:'var(--chapter-marker)',outlineOffset:'10px',offset:.35},
+      {outlineColor:'var(--chapter-marker)',outlineOffset:'10px',offset:.65},
+      {outlineColor:'transparent',outlineOffset:'10px',offset:1}
     ],{duration:reduced?1200:650,iterations:reduced?1:2});
-    animation.onfinish=()=>heading.classList.remove('chapter-highlight');
+    animation.onfinish=()=>section.classList.remove('chapter-highlight');
   });
   if(location.hash){const heading=headings.find(h=>'#'+h.id===location.hash);if(heading)heading.scrollIntoView({block:'start',behavior:'instant'})}
   syncChapter();
