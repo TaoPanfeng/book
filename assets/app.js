@@ -7,6 +7,43 @@ function markdown(txt,container){container.replaceChildren();const lines=txt.spl
 m=l.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);if(m){list=null;const img=node('img');img.alt=m[1];if(/^images\/[\p{L}\p{N}_. -]+\.(svg|png|webp|jpg|jpeg)$/u.test(m[2]))img.src=m[2];container.append(img);continue}
 if(l.startsWith('|')){list=null;const table=node('table');let row=0;while(i<lines.length&&lines[i].trim().startsWith('|')){const parts=lines[i].trim().slice(1,-1).split('|').map(s=>s.trim());if(!parts.every(v=>/^:?-+:?$/.test(v))){const tr=node('tr');for(const p of parts)tr.append(inline(node(row===0?'th':'td'),p));table.append(tr);row++}i++}i--;container.append(table);continue}
 m=l.match(/^(\d+\.|-)\s+(.*)/);if(m){const tag=m[1]==='-'?'ul':'ol';if(!list||list.tagName.toLowerCase()!==tag){list=node(tag);container.append(list)}list.append(inline(node('li'),m[2]));continue}list=null;container.append(inline(node('p'),l));}}
+function initChapterNavigation(){
+  const toc=$('#toc'), article=$('#markdown'), header=$('header');
+  if(!toc||!article||!header)return;
+  const headings=Array.from(article.querySelectorAll('h2[id],h3[id]'));
+  const updateOffset=()=>{
+    const gap=header.getBoundingClientRect().height+28;
+    article.style.setProperty('--chapter-offset',gap+'px');
+  };
+  updateOffset();
+  if(typeof ResizeObserver==='function')new ResizeObserver(updateOffset).observe(header);
+  window.addEventListener('resize',updateOffset);
+  let highlighted=null, animation=null;
+  toc.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const heading=document.getElementById(link.hash.slice(1));
+    if(!heading||!article.contains(heading))return;
+    event.preventDefault();
+    if(matchMedia('(max-width: 700px)').matches)$('aside details').open=false;
+    updateOffset();
+    heading.scrollIntoView({block:'start',behavior:'instant'});
+    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+    if(animation)animation.cancel();
+    if(highlighted)highlighted.classList.remove('chapter-highlight');
+    highlighted=heading;
+    heading.classList.add('chapter-highlight');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    animation=heading.animate(reduced?[{backgroundColor:'var(--chapter-flash)'},{backgroundColor:'var(--chapter-flash)'}]:[
+      {backgroundColor:'transparent',offset:0},
+      {backgroundColor:'var(--chapter-flash)',offset:.35},
+      {backgroundColor:'var(--chapter-flash)',offset:.65},
+      {backgroundColor:'transparent',offset:1}
+    ],{duration:reduced?1200:650,iterations:reduced?1:2});
+    animation.onfinish=()=>heading.classList.remove('chapter-highlight');
+  });
+  if(location.hash){const heading=headings.find(h=>'#'+h.id===location.hash);if(heading)heading.scrollIntoView({block:'start',behavior:'instant'})}
+}
 function initTheme(){
   const key='reading-library-theme';
   let mode='dark';
@@ -20,4 +57,4 @@ function initTheme(){
   actions.append(toggle);header.append(actions);render();
 }
 initTheme();
-async function init(){if($('#booklist')){const books=await get(root+'books.json');books.sort((a,b)=>(b.discussedAt||b.updated).localeCompare(a.discussedAt||a.updated)||a.title.localeCompare(b.title,'zh'));function render(){const q=$('#search').value.trim().toLowerCase();const results=books.filter(b=>(b.title+b.author).toLowerCase().includes(q));$('#count').textContent='共 '+results.length+' 本';$('#booklist').replaceChildren();for(const b of results){const a=node('a');a.className='book';a.href=root+b.path;a.append(node('strong',(b.discussedAt||b.updated).slice(0,10)+' 《'+b.title+'》'),node('span',b.author+' · '+b.category),node('span',b.summary));$('#booklist').append(a)}}$('#search').addEventListener('input',render);render();$('#logs').onclick=async()=>{const s=$('#history');s.hidden=!s.hidden;if(s.hidden)return;const c=$('#commits');c.textContent='加载中…';try{const commits=await get(root+'commits.json');c.replaceChildren();for(const x of commits){const d=node('div');d.className='log';d.append(node('strong',x.message),node('div',x.date));if(x.sha){const a=node('a',x.sha.slice(0,7));a.href='https://github.com/TaoPanfeng/book/commit/'+x.sha;d.append(a)}c.append(d)}}catch(e){c.textContent='当前站点尚未生成完整日志，可查看 GitHub 提交记录。'}s.scrollIntoView({behavior:'smooth'})}}else if($('#markdown')){markdown(await get('README.md','text'),$('#markdown'));if(matchMedia('(max-width: 700px)').matches)$('aside details').open=false}}init().catch(e=>{const el=$('#markdown')||$('#booklist');el.textContent='加载失败，请刷新页面。'+e.message});
+async function init(){if($('#booklist')){const books=await get(root+'books.json');books.sort((a,b)=>(b.discussedAt||b.updated).localeCompare(a.discussedAt||a.updated)||a.title.localeCompare(b.title,'zh'));function render(){const q=$('#search').value.trim().toLowerCase();const results=books.filter(b=>(b.title+b.author).toLowerCase().includes(q));$('#count').textContent='共 '+results.length+' 本';$('#booklist').replaceChildren();for(const b of results){const a=node('a');a.className='book';a.href=root+b.path;a.append(node('strong',(b.discussedAt||b.updated).slice(0,10)+' 《'+b.title+'》'),node('span',b.author+' · '+b.category),node('span',b.summary));$('#booklist').append(a)}}$('#search').addEventListener('input',render);render();$('#logs').onclick=async()=>{const s=$('#history');s.hidden=!s.hidden;if(s.hidden)return;const c=$('#commits');c.textContent='加载中…';try{const commits=await get(root+'commits.json');c.replaceChildren();for(const x of commits){const d=node('div');d.className='log';d.append(node('strong',x.message),node('div',x.date));if(x.sha){const a=node('a',x.sha.slice(0,7));a.href='https://github.com/TaoPanfeng/book/commit/'+x.sha;d.append(a)}c.append(d)}}catch(e){c.textContent='当前站点尚未生成完整日志，可查看 GitHub 提交记录。'}s.scrollIntoView({behavior:'smooth'})}}else if($('#markdown')){markdown(await get('README.md','text'),$('#markdown'));if(matchMedia('(max-width: 700px)').matches)$('aside details').open=false;initChapterNavigation()}}init().catch(e=>{const el=$('#markdown')||$('#booklist');el.textContent='加载失败，请刷新页面。'+e.message});

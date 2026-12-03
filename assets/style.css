@@ -14,3 +14,10 @@
 @media(max-width:700px){:root:not([data-theme="light"]) aside{background:#2b2d30}}
 .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 #theme-toggle{white-space:nowrap;font-size:14px}
+
+/* Chapter anchors must sit below the sticky header at every viewport width. */
+:root{--chapter-flash:#d4e9d5}
+:root:not([data-theme="light"]){--chapter-flash:#405b4b}
+#markdown h2[id],#markdown h3[id]{scroll-margin-top:var(--chapter-offset,120px);border-radius:5px}
+#markdown{padding-bottom:max(80px,calc(100vh - var(--chapter-offset,120px) - 120px))}
+#markdown .chapter-highlight{outline:1px solid var(--green);outline-offset:4px}
