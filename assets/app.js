@@ -105,7 +105,7 @@ function initBrandRefresh(){
   icon.before(circle);circle.append(icon);
   brand.title='点击返回书架，长按 1 秒强制更新当前页面';
   let pointer=null, frame=0, suppressClick=false, refreshing=false;
-  const duration=1000;
+  const delay=250, duration=750;
   function reset(){
     if(frame)cancelAnimationFrame(frame);
     frame=0;pointer=null;
@@ -127,11 +127,12 @@ function initBrandRefresh(){
   brand.addEventListener('pointerdown',event=>{
     if(event.button!==0||refreshing||!event.isPrimary)return;
     suppressClick=false;reset();pointer=event.pointerId;
-    brand.classList.add('brand-holding');
     const start=performance.now();
     function step(now){
       if(pointer===null)return;
-      const fraction=Math.min(1,(now-start)/duration);
+      if(now-start<delay){frame=requestAnimationFrame(step);return}
+      brand.classList.add('brand-holding');
+      const fraction=Math.min(1,(now-start-delay)/duration);
       brand.style.setProperty('--hold-angle',(fraction*360)+'deg');
       if(fraction<1){frame=requestAnimationFrame(step);return}
       suppressClick=true;pointer=null;frame=0;refresh();
