@@ -36,9 +36,13 @@ function initChapterNavigation(){
       else if(item.bottom>box.bottom)toc.scrollTop+=item.bottom-box.bottom+8;
     }
   }
+  function readingOffset(){
+    const height=header.getBoundingClientRect().height;
+    return Math.round(Math.max(height+56,Math.min(window.innerHeight*.20,height+164)));
+  }
   function syncChapter(){
     queued=false;
-    const readingLine=header.getBoundingClientRect().bottom+30;
+    const readingLine=readingOffset()+2;
     let index=-1;
     for(let i=0;i<headings.length;i++){
       if(headings[i].getBoundingClientRect().top<=readingLine)index=i;
@@ -53,14 +57,14 @@ function initChapterNavigation(){
   window.addEventListener('resize',scheduleSync);
   if(typeof ResizeObserver==='function')new ResizeObserver(()=>{updateOffset();scheduleSync()}).observe(article);
   const updateOffset=()=>{
-    const gap=header.getBoundingClientRect().height+28;
+    const gap=readingOffset();
     article.style.setProperty('--chapter-offset',gap+'px');
-    toc.style.setProperty('--toc-offset',(gap+38)+'px');
+    toc.style.setProperty('--toc-offset',(header.getBoundingClientRect().height+66)+'px');
     const last=headings[headings.length-1];
     if(last){
       const contentBottom=sections[sections.length-1].getBoundingClientRect().bottom;
       const remaining=contentBottom-last.getBoundingClientRect().top;
-      article.style.setProperty('--end-padding',Math.max(80,window.innerHeight-gap-remaining+8)+'px');
+      article.style.setProperty('--end-padding',Math.max(80,window.innerHeight-gap-remaining-parseFloat(getComputedStyle(article.parentElement).paddingBottom)+1)+'px');
     }
   };
   updateOffset();
