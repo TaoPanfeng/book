@@ -151,7 +151,7 @@
 
 ### 二、作者的论证过程
 
- ![作者的论证过程](images/同情机制.svg)
+ ![作者的论证过程：从想象他人的处境到产生同情](images/sympathy-original.png)
 
 
 
