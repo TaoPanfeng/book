@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 490" width="648" height="490" role="img"><title>还魂关系</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#506663"/></marker></defs><rect x="1" y="1" width="646" height="488" rx="13" fill="#f8fbf9" stroke="#aebdb5"/>
+<path d="M112 82 V101 H112 V120" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M324 82 V101 H324 V120" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M536 82 V101 H536 V120" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M324 176 V195.5 H430 V215" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M536 176 V195.5 H430 V215" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M430 271 V290 H430 V309" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M112 176 V292.5 H265 V409" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M430 365 V387 H265 V409" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="13" y="28" width="198" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="112" y="61" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">刘全的魂魄</text>
+<rect x="13" y="122" width="198" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="112" y="155" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">回到刘全自己的身体</text>
+<rect x="225" y="28" width="198" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="324" y="61" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">李翠莲的魂魄</text>
+<rect x="225" y="122" width="198" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="324" y="155" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">原来的身体已经不存在</text>
+<rect x="437" y="28" width="198" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="536" y="50.5" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">唐太宗妹妹李玉英</text>
+<text x="536" y="71.5" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">阳寿已尽</text>
+<rect x="437" y="122" width="198" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="536" y="155" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">留下李玉英的身体</text>
+<rect x="331" y="217" width="198" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="430" y="250" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">借尸还魂</text>
+<rect x="331" y="311" width="198" height="54" rx="10" fill="#f3d6a4" stroke="#ce8b30" stroke-width="1.8"/>
+<text x="430" y="333.5" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">外貌是李玉英</text>
+<text x="430" y="354.5" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">灵魂是李翠莲</text>
+<rect x="166" y="411" width="198" height="54" rx="10" fill="#d0e7d9" stroke="#29865b" stroke-width="1.8"/>
+<text x="265" y="444" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="17">夫妻重新团聚</text>
+</svg>

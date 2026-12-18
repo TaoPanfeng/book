@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 700" width="360" height="700" role="img"><title>金蝉子与玄奘</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#506663"/></marker></defs><rect x="1" y="1" width="358" height="698" rx="13" fill="#f8fbf9" stroke="#aebdb5"/>
+<path d="M160 71 V87 H160 V103" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="177" y="91" fill="#28423a" font-family="sans-serif" font-size="15">弟子</text>
+<path d="M160 159 V175 H160 V191" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="177" y="179" fill="#28423a" font-family="sans-serif" font-size="15">无心听佛讲法</text>
+<path d="M160 247 V263 H160 V279" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M160 335 V351 H160 V367" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M160 423 V439 H160 V455" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M160 511 V527 H160 V543" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M160 599 V615 H160 V631" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="47" y="17" width="226" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="160" y="50" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">如来佛祖</text>
+<rect x="47" y="105" width="226" height="54" rx="10" fill="#f3d6a4" stroke="#d89827" stroke-width="1.8"/>
+<text x="160" y="138" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">金蝉子</text>
+<rect x="47" y="193" width="226" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="160" y="226" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">被贬下凡</text>
+<rect x="47" y="281" width="226" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="160" y="314" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">投胎到陈光蕊家</text>
+<rect x="47" y="369" width="226" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="160" y="402" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">江流儿</text>
+<rect x="47" y="457" width="226" height="54" rx="10" fill="#d0e7d9" stroke="#29865b" stroke-width="1.8"/>
+<text x="160" y="490" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">出家成为陈玄奘</text>
+<rect x="47" y="545" width="226" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="160" y="578" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">主持水陆大会</text>
+<rect x="47" y="633" width="226" height="54" rx="10" fill="#edf4f1" stroke="#809b90" stroke-width="1.8"/>
+<text x="160" y="666" text-anchor="middle" fill="#1d2c26" font-family="sans-serif" font-size="18">受到观音点化</text>
+</svg>
