@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 558" width="730" height="558" role="img" aria-labelledby="title desc">
+<title id="title">玉帝、四大天师和奎木狼的关系</title><desc id="desc">原答关系图重绘：悟空请天师调查，天师启奏，玉帝下旨查勘，再命二十八星宿召回奎木狼。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#506663"/></marker></defs>
+<rect x="1" y="1" width="728" height="556" rx="17" fill="#f8fbf9" stroke="#aebdb5"/>
+<g font-family="sans-serif"><path d="M526 340V232" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/><text x="545" y="287" fill="#263e34" font-size="16">上天要求调查</text>
+<path d="M481 167V91" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/><text x="370" y="125" fill="#263e34" font-size="16">向玉帝汇报</text>
+<path d="M561 91V167" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/><text x="578" y="125" fill="#263e34" font-size="16">下旨查勘</text>
+<path d="M417 56H199V167" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/><text x="224" y="102" fill="#263e34" font-size="16">命令本部收回奎木狼</text>
+<path d="M92 200H45V501H92" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M199 232V340" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M199 405V468" fill="none" stroke="#506663" stroke-width="2.5" marker-end="url(#arrow)"/><text x="215" y="442" fill="#263e34" font-size="16">念咒召回</text>
+<rect x="417" y="26" width="214" height="65" rx="12" fill="#8f5c13" stroke="#704a10" stroke-width="2"/><text x="524" y="53" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">玉皇大帝</text><text x="524" y="77" fill="#fff" text-anchor="middle" font-size="17">天庭最高统治者</text>
+<rect x="417" y="167" width="214" height="65" rx="12" fill="#f4f8fa" stroke="#536b7b" stroke-width="2"/><text x="524" y="194" fill="#203644" text-anchor="middle" font-size="21" font-weight="700">四大天师</text><text x="524" y="218" fill="#203644" text-anchor="middle" font-size="17">接待、启奏、奉旨查勘</text>
+<rect x="417" y="340" width="214" height="65" rx="12" fill="#26724b" stroke="#1a5939" stroke-width="2"/><text x="524" y="380" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">孙悟空</text>
+<rect x="92" y="167" width="214" height="65" rx="12" fill="#f4f8fa" stroke="#536b7b" stroke-width="2"/><text x="199" y="194" fill="#203644" text-anchor="middle" font-size="21" font-weight="700">二十八星宿</text><text x="199" y="218" fill="#203644" text-anchor="middle" font-size="17">天庭星官群体</text>
+<rect x="92" y="340" width="214" height="65" rx="12" fill="#f4f8fa" stroke="#536b7b" stroke-width="2"/><text x="199" y="380" fill="#203644" text-anchor="middle" font-size="21" font-weight="700">其余二十七位星宿</text>
+<rect x="92" y="468" width="214" height="65" rx="12" fill="#a8352d" stroke="#822921" stroke-width="2"/><text x="199" y="495" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">奎木狼</text><text x="199" y="519" fill="#fff" text-anchor="middle" font-size="17">黄袍怪</text></g></svg>
