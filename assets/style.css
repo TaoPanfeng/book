@@ -45,3 +45,7 @@
 
 /* Markdown reading structure */
 #markdown blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--chapter-marker);opacity:.95}#markdown blockquote p{margin:.4em 0}#markdown hr{border:0;border-top:1px solid var(--chapter-marker);opacity:.45;margin:1.5em 0}#markdown pre{padding:1em;border:1px solid var(--chapter-marker);border-radius:8px;overflow-x:auto;white-space:pre;max-width:100%;font-size:.9em}#markdown code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}#markdown :not(pre)>code{padding:.12em .3em;border:1px solid var(--chapter-marker);border-radius:4px}
+
+
+/* Book-local HTML topics keep the existing chapter numbering and theme. */
+.html-topics{border:1px solid var(--line);border-radius:12px;margin:22px 0 26px;padding:16px 20px;background:var(--chapter-selected);overflow-wrap:anywhere}.html-topics>strong{font-size:16px;display:block}.html-topics ul{list-style:none;margin:10px 0 0;padding:0!important}.html-topics li+li{margin-top:8px}.html-topic-link{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.html-topics .html-topic-link{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);text-decoration:none}.html-topics .html-topic-link::after{content:' ↗';color:var(--muted)}.html-topics .html-topic-link:hover,.html-topics .html-topic-link:focus-visible{border-color:var(--chapter-marker);text-decoration:underline}
